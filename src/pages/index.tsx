@@ -5,7 +5,7 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import styles from './index.module.css';
-import Logo from '@site/static/img/logo.svg';
+import Logo from '@site/static/img/final.svg';
 
 function HomepageHeader() {
   const {siteConfig} = useDocusaurusContext();
