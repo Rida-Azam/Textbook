@@ -1,0 +1,128 @@
+/* Custom styling for OpenAI ChatKit widget to match #0055FF theme */
+
+/* ChatKit widget custom properties for theme */
+:root {
+  --chatkit-primary-color: #0055FF;
+  --chatkit-secondary-color: #0044cc;
+  --chatkit-accent-color: #0066ff;
+  --chatkit-glow-color: #0055ff66;
+  --chatkit-dark-bg: #0d1117;
+  --chatkit-light-bg: #ffffff;
+}
+
+/* Mobile responsiveness for ChatKit widget */
+@media (max-width: 768px) {
+  .openai-chat-widget-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 80vh !important;
+    max-height: 80vh !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    border-radius: 16px 16px 0 0 !important;
+  }
+
+  .openai-chat-widget {
+    height: 100% !important;
+  }
+}
+
+/* Ensure proper spacing on smaller screens */
+@media (max-width: 480px) {
+  .openai-chat-widget-container {
+    height: 90vh !important;
+    max-height: 90vh !important;
+  }
+}
+
+/* Custom styles for ChatKit widget */
+.openai-chat-widget {
+  --primary-color: #0055FF;
+  --secondary-color: #0044cc;
+  --background-color: var(--ifm-background-color);
+  --text-color: var(--ifm-font-color-base);
+  --border-radius: 8px;
+  --shadow: 0 4px 12px var(--chatkit-glow-color);
+}
+
+/* For dark mode compatibility */
+html[data-theme='dark'] .openai-chat-widget {
+  --primary-color: #0055FF;
+  --secondary-color: #0066ff;
+  --background-color: #0d1117;
+  --text-color: #e6edf3;
+}
+
+/* For light mode compatibility */
+html[data-theme='light'] .openai-chat-widget {
+  --primary-color: #0055FF;
+  --secondary-color: #0044cc;
+  --background-color: #ffffff;
+  --text-color: #1f2328;
+}
+
+/* Add glowing effect to match the theme */
+.openai-chat-widget button:focus,
+.openai-chat-widget input:focus {
+  box-shadow: 0 0 0 3px var(--chatkit-glow-color);
+  outline: none;
+}
+
+/* Custom styling for widget header to match theme */
+.openai-chat-widget-header {
+  background: linear-gradient(135deg, var(--chatkit-primary-color), var(--chatkit-secondary-color)) !important;
+  border-top-left-radius: var(--border-radius) !important;
+  border-top-right-radius: var(--border-radius) !important;
+}
+
+/* Custom styling for input area */
+.openai-chat-widget-input {
+  border-top: 1px solid var(--chatkit-primary-color) !important;
+}
+
+/* Add subtle glow effect to the widget */
+.openai-chat-widget-container {
+  box-shadow:
+    0 4px 20px var(--chatkit-glow-color),
+    0 0 0 1px rgba(0, 85, 255, 0.2) !important;
+}
+
+/* Animation for a more polished look */
+@keyframes themeGlow {
+  0% {
+    box-shadow: 0 0 5px var(--chatkit-glow-color);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--chatkit-glow-color);
+  }
+  100% {
+    box-shadow: 0 0 5px var(--chatkit-glow-color);
+  }
+}
+
+.openai-chat-widget-container {
+  animation: themeGlow 3s infinite ease-in-out;
+}
+
+/* Button styling to match theme */
+.openai-chat-widget-send-button {
+  background-color: var(--chatkit-primary-color) !important;
+  border: none !important;
+}
+
+.openai-chat-widget-send-button:hover {
+  background-color: var(--chatkit-secondary-color) !important;
+}
+
+/* User message bubble styling */
+.openai-chat-widget-user-message {
+  background-color: var(--chatkit-primary-color) !important;
+  color: white !important;
+  border-radius: 18px 18px 4px 18px !important;
+}
+
+/* Assistant message bubble styling */
+.openai-chat-widget-assistant-message {
+  border-radius: 18px 18px 18px 4px !important;
+  background-color: color-mix(in srgb, var(--chatkit-primary-color) 5%, var(--background-color)) !important;
+}

@@ -56,9 +56,9 @@ physical-ai-humanoid-textbook/                  ← GitHub repo root
 
 ### Frontend (Docusaurus)
 
-1. Navigate to the frontend directory:
+1. Navigate to the project root directory:
 ```bash
-cd frontend
+cd physical-ai-humanoid-textbook  # or your project directory
 ```
 
 2. Install dependencies:
@@ -87,13 +87,115 @@ pip install fastapi uvicorn python-multipart asyncpg qdrant-client openai
 ```bash
 export OPENAI_API_KEY="your-openai-api-key"
 export QDRANT_URL="your-qdrant-url"
-export NEON_CONNECTION_STRING="your-neon-connection-string"
+export QDRANT_API_KEY="your-qdrant-api-key"
 ```
 
 4. Run the server:
 ```bash
-uvicorn app.main:app --reload
+uvicorn main:app --reload
 ```
+
+### ChatKit RAG Chatbot Integration
+
+The textbook now features an OpenAI ChatKit-powered RAG chatbot integrated into all pages. To set it up and use it:
+
+1. **Configure OpenAI Assistant**:
+   - Follow the instructions in `docs/chatkit-setup.md` to create an OpenAI Assistant with textbook content
+   - Obtain your Assistant ID from the OpenAI platform
+   - Update `docusaurus.config.js` with your Assistant ID:
+     ```javascript
+     'data-assistant-id': 'your-assistant-id-here'
+     ```
+
+2. **Set up API keys**:
+   - Create a `.env` file in the project root
+   - Add your OpenAI API key:
+     ```
+     OPENAI_API_KEY=your-openai-api-key-here
+     ```
+
+3. **Start the development server**:
+   ```bash
+   npm start
+   ```
+
+4. Navigate to any textbook page to see the ChatKit widget
+
+The ChatKit integration features:
+- Seamless embedding via CDN script
+- Text selection with "Ask about this" functionality that appears when text is highlighted
+- Custom #0055FF theme with dark/light mode synchronization
+- Glowing animations and responsive design
+- Proper error handling with user-friendly messages
+- Mobile-optimized interface with appropriate touch targets
+- Context-aware responses based on selected text
+
+## Connection Troubleshooting
+
+If you encounter "Failed to fetch" errors or other connection issues between the frontend and backend:
+
+### Common Issues and Solutions
+
+1. **CORS Errors**:
+   - Ensure the backend CORS configuration allows your frontend origin
+   - Check that backend/main.py includes your frontend port in `allow_origins`
+
+2. **Port Mismatch**:
+   - Default frontend runs on http://localhost:3000
+   - Backend runs on http://127.0.0.1:8000
+   - Update frontend configuration if using different ports
+
+3. **Network Connectivity**:
+   - Verify both servers are running
+   - Check firewall settings that might block local connections
+
+### Debugging Tools
+
+A connection debugging script is available to help diagnose issues:
+
+```bash
+cd backend
+python debug_connection.py
+```
+
+To test a specific URL:
+```bash
+python debug_connection.py --url http://127.0.0.1:8000
+```
+
+To simulate failure scenarios:
+```bash
+python debug_connection.py --simulate-failures
+```
+
+### Manual Connection Tests
+
+If the debugging script doesn't resolve the issue, try these manual tests:
+
+1. Test backend health:
+```bash
+curl http://127.0.0.1:8000/health
+```
+
+2. Test chat endpoint directly:
+```bash
+curl -X POST "http://127.0.0.1:8000/api/chat" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "test", "session_id": "debug"}'
+```
+
+3. Test CORS preflight:
+```bash
+curl -H "Origin: http://localhost:3000" \
+  -H "Access-Control-Request-Method: POST" \
+  -H "Access-Control-Request-Headers: Content-Type" \
+  -X OPTIONS \
+  http://127.0.0.1:8000/api/chat
+```
+
+### Frontend Configuration
+
+Ensure the frontend is configured to connect to the correct backend URL. The RAGChatbot component should have the proper backend URL configured.
 
 ## Technologies Used
 

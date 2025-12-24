@@ -32,6 +32,13 @@ const config = {
     path.resolve(__dirname, './plugins/thebe-plugin'),
   ],
 
+  stylesheets: [
+    {
+      href: '/css/chatkit-theme.css',
+      type: 'text/css',
+    },
+  ],
+
   presets: [
     [
       'classic',
@@ -162,6 +169,15 @@ const config = {
         autoCollapseCategories: true,
       },
     },
+    scripts: [
+      {
+        src: 'https://cdn.openai.com/chat-widget/v1/chat-widget.js',
+        async: true,
+        'data-assistant-id': 'asst_actual_assistant_id_here', // Replace with your actual OpenAI Assistant ID
+        'data-app-id': 'your-app-id', // This should be your OpenAI project ID
+        'data-theme': 'auto', // Will follow the site's theme
+      }
+    ],
   },
 };
 

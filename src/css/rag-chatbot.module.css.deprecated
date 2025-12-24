@@ -1,0 +1,354 @@
+/* Main chatbot container */
+.chatbotContainer {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* Floating widget button */
+.floatingWidget {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #0055FF;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 85, 255, 0.3);
+  transition: all 0.3s ease;
+  font-size: 24px;
+}
+
+.floatingWidget:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 85, 255, 0.4);
+}
+
+.floatingWidget.open {
+  border-radius: 12px;
+  width: 380px;
+  height: 500px;
+  animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Chat panel */
+.chatPanel {
+  width: 380px;
+  height: 500px;
+  background-color: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+}
+
+/* Chat header */
+.chatHeader {
+  background-color: #0055FF;
+  color: white;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chatHeader h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Chat messages container */
+.messagesContainer {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #f9f9f9;
+}
+
+/* Individual message */
+.message {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  position: relative;
+}
+
+.message.user {
+  align-self: flex-end;
+  background-color: #0055FF;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.message.assistant {
+  align-self: flex-start;
+  background-color: #eef2ff;
+  color: #333;
+  border-bottom-left-radius: 4px;
+}
+
+/* Streaming indicator */
+.streamingIndicator {
+  display: inline-block;
+  width: 20px;
+  height: 10px;
+}
+
+.streamingIndicator span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #999;
+  margin: 0 2px;
+  animation: bounce 1.3s linear infinite;
+}
+
+.streamingIndicator span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.streamingIndicator span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Input area */
+.inputArea {
+  padding: 12px;
+  background-color: white;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  gap: 8px;
+}
+
+.inputArea input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 24px;
+  font-size: 14px;
+  outline: none;
+}
+
+.inputArea input:focus {
+  border-color: #0055FF;
+}
+
+.sendButton {
+  background-color: #0055FF;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.sendButton:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Ask about this button (for text selection) */
+.askAboutThisButton {
+  position: absolute;
+  background-color: #0055FF;
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 85, 255, 0.3);
+  z-index: 10000;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.askAboutThisButton:hover {
+  background-color: #0044cc;
+}
+
+/* Loading and error states */
+.loadingState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  color: #666;
+}
+
+.errorState {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+/* Responsive design for mobile */
+@media (max-width: 480px) {
+  .chatbotContainer {
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .floatingWidget {
+    width: 50px;
+    height: 50px;
+  }
+
+  .floatingWidget.open {
+    width: calc(100vw - 20px);
+    height: calc(100vh - 20px);
+    border-radius: 12px;
+  }
+
+  .chatPanel {
+    width: calc(100vw - 20px);
+    height: calc(100vh - 20px);
+    border-radius: 12px;
+  }
+
+  .message {
+    max-width: 90%;
+  }
+}
+
+/* Dark mode support - adapts to Docusaurus theme */
+html[data-theme='dark'] .chatPanel {
+  background-color: #1c1c1e;
+  color: white;
+}
+
+html[data-theme='dark'] .messagesContainer {
+  background-color: #121212;
+  color: white;
+}
+
+html[data-theme='dark'] .message.user {
+  background-color: #0a76e6;
+}
+
+html[data-theme='dark'] .message.assistant {
+  background-color: #2d2d3a;
+  color: #eee;
+}
+
+html[data-theme='dark'] .inputArea {
+  background-color: #1c1c1e;
+  border-top: 1px solid #333;
+}
+
+html[data-theme='dark'] .inputArea input {
+  background-color: #2c2c2e;
+  border-color: #444;
+  color: white;
+}
+
+/* Markdown styling for responses */
+.markdownContent {
+  line-height: 1.6;
+}
+
+.markdownContent p {
+  margin: 8px 0;
+}
+
+.markdownContent h1,
+.markdownContent h2,
+.markdownContent h3,
+.markdownContent h4,
+.markdownContent h5,
+.markdownContent h6 {
+  margin: 12px 0 8px 0;
+  font-weight: 600;
+}
+
+.markdownContent ul,
+.markdownContent ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.markdownContent li {
+  margin: 4px 0;
+}
+
+.markdownContent code {
+  background-color: #f0f0f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.markdownContent pre {
+  background-color: #f5f5f5;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+html[data-theme='dark'] .markdownContent code {
+  background-color: #333;
+}
+
+html[data-theme='dark'] .markdownContent pre {
+  background-color: #2a2a2a;
+}

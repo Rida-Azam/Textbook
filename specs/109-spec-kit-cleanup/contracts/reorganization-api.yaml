@@ -1,0 +1,112 @@
+# API Contract: Frontend Reorganization Service
+
+## Overview
+This contract defines the interface for the frontend reorganization service. Since this is primarily a file structure operation, the contract focuses on the file operations and validation steps.
+
+## File Operations API
+
+### GET /status
+**Description**: Get the current status of the reorganization process
+
+**Response**:
+```json
+{
+  "status": "idle | in-progress | completed | failed",
+  "progress": 0-100,
+  "currentStep": "string",
+  "totalSteps": "integer",
+  "message": "string",
+  "timestamp": "ISO 8601 datetime"
+}
+```
+
+### POST /reorganize
+**Description**: Initiate the frontend reorganization process
+
+**Request**:
+```json
+{
+  "options": {
+    "backup": true,
+    "dryRun": false,
+    "preserveRootFiles": ["package.json", "README.md", "backend/"],
+    "movePatterns": [
+      {
+        "from": "src/**/*",
+        "to": "frontend/src/"
+      }
+    ]
+  }
+}
+```
+
+**Response**:
+```json
+{
+  "success": true,
+  "operationId": "string",
+  "movedFiles": [
+    {
+      "from": "string",
+      "to": "string",
+      "status": "moved | skipped | error"
+    }
+  ],
+  "errors": ["string"],
+  "warnings": ["string"]
+}
+```
+
+### POST /validate
+**Description**: Validate the reorganization results
+
+**Request**:
+```json
+{
+  "validationChecks": [
+    "directoryStructure",
+    "dependencyIntegrity",
+    "applicationBuild"
+  ]
+}
+```
+
+**Response**:
+```json
+{
+  "valid": true,
+  "checks": {
+    "directoryStructure": {
+      "passed": true,
+      "details": "string"
+    },
+    "dependencyIntegrity": {
+      "passed": true,
+      "details": "string"
+    },
+    "applicationBuild": {
+      "passed": true,
+      "details": "string"
+    }
+  }
+}
+```
+
+## Error Responses
+
+All endpoints return standard error responses:
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": "object"
+  }
+}
+```
+
+## Status Codes
+- 200: Success
+- 400: Bad Request (invalid input)
+- 500: Internal Server Error
